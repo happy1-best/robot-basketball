@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>机器人投篮 · Robot Basketball | 游戏首页</title>
+<style>
+  :root{
+    --bg:#0e1622; --bg2:#13202e; --panel:#16222f; --line:#2b3a4d;
+    --robot:#38bdf8; --robot-d:#0369a1; --ball:#f97316; --hoop:#ef4444;
+    --gold:#fbbf24; --text:#e5e7eb; --muted:#9ca3af;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh; color:var(--text);
+    font-family:"Segoe UI","Microsoft YaHei",sans-serif;
+    background:
+      radial-gradient(1100px 500px at 80% -10%, rgba(56,189,248,.18), transparent 60%),
+      radial-gradient(900px 480px at 10% 110%, rgba(249,115,22,.14), transparent 55%),
+      var(--bg);
+    display:flex; flex-direction:column;
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:18px 32px; border-bottom:1px solid var(--line);
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:1px; font-size:17px}
+  .logo .dot{width:12px;height:12px;border-radius:50%;background:var(--ball);box-shadow:0 0 12px var(--ball)}
+  .author{color:var(--muted); font-size:14px}
+  .author b{color:var(--robot)}
+  .hero{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:48px 20px}
+  .badge{
+    display:inline-block; padding:6px 14px; border:1px solid var(--line); border-radius:999px;
+    color:var(--robot); font-size:13px; letter-spacing:2px; margin-bottom:22px; background:rgba(56,189,248,.08)
+  }
+  h1{font-size:44px; letter-spacing:3px; line-height:1.2}
+  h1 .en{display:block; font-size:20px; color:var(--muted); letter-spacing:6px; margin-top:10px}
+  .desc{max-width:560px; margin:22px auto 0; color:var(--muted); font-size:15px; line-height:1.8}
+  .actions{margin-top:34px; display:flex; gap:16px; flex-wrap:wrap; justify-content:center}
+  .play{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:15px 42px; border-radius:12px; font-size:18px; font-weight:700; letter-spacing:2px;
+    color:#06121c; text-decoration:none;
+    background:linear-gradient(135deg, var(--robot), #22d3ee);
+    box-shadow:0 10px 30px rgba(56,189,248,.35); transition:transform .15s, box-shadow .15s;
+  }
+  .play:hover{transform:translateY(-3px); box-shadow:0 16px 38px rgba(56,189,248,.45)}
+  .play .arrow{font-size:20px}
+  .vip-btn{
+    display:inline-flex; align-items:center; gap:8px; cursor:pointer;
+    padding:15px 30px; border-radius:12px; font-size:16px; font-weight:700; letter-spacing:1px;
+    color:var(--gold); background:rgba(251,191,36,.1); border:1px solid rgba(251,191,36,.4);
+    transition:transform .15s, background .15s;
+  }
+  .vip-btn:hover{transform:translateY(-3px); background:rgba(251,191,36,.18)}
+  .cards{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; width:100%; max-width:960px; margin:46px auto 0}
+  .card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:22px}
+  .card h3{color:var(--robot); font-size:16px; margin-bottom:10px}
+  .card p{color:var(--muted); font-size:14px; line-height:1.7}
+  .card .ico{font-size:22px; margin-bottom:10px}
+  footer{padding:20px 32px; text-align:center; color:var(--muted); font-size:13px; border-top:1px solid var(--line)}
+  footer b{color:var(--robot)}
+  .modal-mask{
+    position:fixed; inset:0; background:rgba(4,10,18,.7); display:flex;
+    align-items:center; justify-content:center; padding:20px; z-index:50;
+  }
+  .modal-mask[hidden]{display:none}
+  .modal{
+    position:relative; width:100%; max-width:380px; background:var(--panel);
+    border:1px solid var(--line); border-radius:18px; padding:28px 26px; text-align:center;
+    box-shadow:0 24px 60px rgba(0,0,0,.5);
+  }
+  .modal-close{
+    position:absolute; top:14px; right:14px; width:30px; height:30px; border-radius:8px;
+    background:transparent; border:1px solid var(--line); color:var(--muted); font-size:18px; cursor:pointer;
+  }
+  .modal h2{font-size:22px; color:var(--gold); margin-bottom:16px}
+  .modal ul{list-style:none; text-align:left; margin-bottom:18px}
+  .modal li{color:var(--muted); font-size:14px; line-height:1.9; padding-left:22px; position:relative}
+  .modal li::before{content:"👑"; position:absolute; left:0; font-size:12px}
+  .qr{
+    width:148px; height:148px; margin:0 auto 14px; border:1px dashed var(--line); border-radius:12px;
+    display:flex; align-items:center; justify-content:center; background:var(--bg2);
+  }
+  .qr svg{width:120px; height:120px}
+  .price{font-size:26px; font-weight:700; color:var(--text)}
+  .price span{font-size:13px; color:var(--muted); font-weight:400}
+  .note{margin-top:10px; color:var(--muted); font-size:12px}
+  @media (max-width:760px){
+    .cards{grid-template-columns:1fr}
+    h1{font-size:30px}
+    nav{padding:14px 18px}
+  }
+</style>
+</head>
+<body>
+  <nav>
+    <div class="logo"><span class="dot"></span>Robot Basketball</div>
+    <div class="author">开发者：<b>shh</b></div>
+  </nav>
+
+  <main class="hero">
+    <span class="badge">HTML5 CANVAS 网页小游戏</span>
+    <h1>机器人投篮
+      <span class="en">ROBOT BASKETBALL</span>
+    </h1>
+    <p class="desc">
+      操控机器人用弹弓把篮球投出，借助重力抛物线越过篮板与筐沿反弹，
+      把球送进右侧篮筐。命中得分，最高分会自动记录在本机，快来挑战你的最佳成绩！
+    </p>
+
+    <div class="actions">
+      <a class="play" href="game/index.html">
+        开始游戏 <span class="arrow">→</span>
+      </a>
+      <button class="vip-btn" id="openVip">👑 开通 VIP</button>
+    </div>
+
+    <section class="cards">
+      <div class="card">
+        <div class="ico">🎯</div>
+        <h3>玩法说明</h3>
+        <p>按住鼠标向后拖拽蓄力（弹弓），松开将篮球投出；拖动方向与距离决定出手角度和力度。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🏀</div>
+        <h3>物理效果</h3>
+        <p>真实重力抛物线，篮板、篮筐两端碰撞反弹，进球需自上而下落入篮圈开口。</p>
+      </div>
+      <div class="card">
+        <div class="ico">🏆</div>
+        <h3>计分与纪录</h3>
+        <p>实时显示当前得分，最高分会通过浏览器本地存储保存，下次打开仍可查看。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    开发者 <b>shh</b> · 网络工程课程实验 · 机器人投篮网页游戏
+  </footer>
+
+  <div class="modal-mask" id="vipMask" hidden>
+    <div class="modal">
+      <button class="modal-close" id="closeVip" aria-label="关闭">×</button>
+      <h2>👑 开通 VIP</h2>
+      <ul>
+        <li>专属机器人皮肤与投篮特效</li>
+        <li>最高分云端同步，多设备保留纪录</li>
+        <li>优先体验后续新玩法新关卡</li>
+        <li>去除页面干扰内容</li>
+      </ul>
+      <div class="qr" aria-label="支付二维码占位">
+        <svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+          <rect width="120" height="120" fill="#13202e"/>
+          <g fill="#e5e7eb">
+            <rect x="8" y="8" width="28" height="28"/><rect x="84" y="8" width="28" height="28"/><rect x="8" y="84" width="28" height="28"/>
+            <rect x="48" y="12" width="6" height="6"/><rect x="60" y="12" width="6" height="6"/><rect x="48" y="24" width="6" height="6"/>
+            <rect x="12" y="48" width="6" height="6"/><rect x="24" y="54" width="6" height="6"/><rect x="12" y="66" width="6" height="6"/>
+            <rect x="48" y="48" width="6" height="6"/><rect x="60" y="54" width="6" height="6"/><rect x="72" y="48" width="6" height="6"/>
+            <rect x="54" y="66" width="6" height="6"/><rect x="66" y="72" width="6" height="6"/><rect x="48" y="78" width="6" height="6"/>
+            <rect x="84" y="48" width="6" height="6"/><rect x="96" y="54" width="6" height="6"/><rect x="84" y="66" width="6" height="6"/>
+            <rect x="60" y="84" width="6" height="6"/><rect x="72" y="90" width="6" height="6"/><rect x="60" y="102" width="6" height="6"/>
+            <rect x="90" y="84" width="6" height="6"/><rect x="102" y="90" width="6" height="6"/><rect x="90" y="102" width="6" height="6"/>
+          </g>
+          <g fill="#13202e">
+            <rect x="14" y="14" width="16" height="16"/><rect x="90" y="14" width="16" height="16"/><rect x="14" y="90" width="16" height="16"/>
+          </g>
+        </svg>
+      </div>
+      <div class="price">¥1.00 <span>/ 月</span></div>
+      <p class="note">演示页面 · 未接入第三方支付代理，不产生真实扣费</p>
+    </div>
+  </div>
+
+<script>
+  (() => {
+    const mask = document.getElementById('vipMask');
+    document.getElementById('openVip').addEventListener('click', () => { mask.hidden = false; });
+    document.getElementById('closeVip').addEventListener('click', () => { mask.hidden = true; });
+    mask.addEventListener('click', e => { if (e.target === mask) mask.hidden = true; });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') mask.hidden = true; });
+  })();
+</script>
+</body>
+</html>
